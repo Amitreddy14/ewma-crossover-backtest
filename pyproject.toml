@@ -1,0 +1,45 @@
+[project]
+name = "ewma-crossover-backtest"
+version = "0.1.0"
+description = "Backtest an EWMA crossover in pandas, shifted a day, against buy and hold."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.2",
+    "pandas>=2.2",
+    "plotly>=6.0",
+    "streamlit>=1.50",
+    "yfinance>=1.0",
+]
+
+[project.scripts]
+ewma-backtest = "ewma_backtest.cli:main"
+
+[dependency-groups]
+dev = ["mypy", "pandas-stubs", "pytest", "pytest-cov", "ruff"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["ewma_backtest"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N", "SIM", "RUF"]
+
+[tool.mypy]
+strict = true
+warn_return_any = false  # pandas arithmetic is typed as Any
+files = ["ewma_backtest", "streamlit_app.py"]
+
+[[tool.mypy.overrides]]
+module = ["plotly.*", "yfinance.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+addopts = "--cov=ewma_backtest --cov-report=term-missing --cov-fail-under=90"
+testpaths = ["tests"]
