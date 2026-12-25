@@ -8,6 +8,8 @@ the future, then compare with buy and hold.
 
 ![RELIANCE: growth of 100 rupees and recent trades](docs/backtest.png)
 
+**[Open the live app](https://ewma-croappver-backtest-ymjjqdsxqyvtnmkk9sfjcb.streamlit.app/)**
+
 ## Result
 
 **It does not beat holding.** RELIANCE, 17 March 2010 to 24 December 2026, with a 20/50-day
